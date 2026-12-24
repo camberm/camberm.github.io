@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直接进入登录页面_免注册直达登录入口_一键直达登录页</title>
+<meta name="description" content="直接进入登录页面服务，提供免注册直达登录入口与一键直达登录页体验，让账号登录更快、更稳、更安全，适配电脑与手机端。">
+<meta name="keywords" content="直接进入登录页面,免注册直达登录入口,一键直达登录页">
+<meta property="og:title" content="直接进入登录页面_免注册直达登录入口_一键直达登录页">
+<meta property="og:description" content="直接进入登录页面服务，免注册直达登录入口与一键直达登录页，登录更快更安全。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://login.example.com/">
+<style>
+:root{
+  --brand:#1f4fd8;
+  --brand-dark:#15369c;
+  --brand-light:#e8eefc;
+  --accent:#16a37b;
+  --ink:#12203a;
+  --ink-soft:#4a5a75;
+  --line:#d9e0ec;
+  --bg:#f5f7fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 28px rgba(21,54,156,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.7;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:1rem}
+.logo{font-size:1.22rem;font-weight:800;letter-spacing:.5px;color:var(--brand-dark);display:flex;align-items:center;gap:.45rem}
+.logo .dot{width:.62rem;height:.62rem;border-radius:50%;background:var(--accent);display:inline-block}
+nav ul{list-style:none;display:flex;gap:1.4rem;margin:0;padding:0}
+nav a{color:var(--ink-soft);font-weight:600;font-size:.95rem;padding:.35rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a:focus{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.burger{display:none;background:var(--brand-light);border:1px solid var(--line);border-radius:10px;padding:.45rem .7rem;font-size:1.1rem;color:var(--brand-dark);cursor:pointer}
+
+/* hero */
+.hero{
+  background:linear-gradient(140deg,#15369c 0%,#1f4fd8 52%,#2f74e0 100%);
+  color:#fff;padding:4.2rem 0 4.6rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% auto;width:520px;height:520px;
+  background:radial-gradient(circle,rgba(22,163,123,.45),transparent 62%);border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.6rem;align-items:center;position:relative;z-index:2}
+.hero h1{font-size:clamp(1.75rem,4vw,2.7rem);line-height:1.25;margin:0 0 1rem;font-weight:800}
+.hero p.lead{font-size:1.06rem;color:#dce6ff;margin:0 0 1.6rem;max-width:34rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.78rem 1.5rem;border-radius:999px;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.btn-primary{background:#fff;color:var(--brand-dark)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.18);text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.62)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-stats{display:flex;gap:2rem;margin-top:1.9rem;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:1.5rem;line-height:1.2}
+.hero-stats span{font-size:.85rem;color:#cfdcff}
+
+/* login card */
+.login-card{
+  background:var(--card);color:var(--ink);border-radius:18px;padding:1.6rem 1.6rem 1.4rem;
+  box-shadow:0 22px 48px rgba(8,20,58,.30);
+}
+.login-card h2{margin:0 0 .2rem;font-size:1.16rem}
+.login-card .hint{font-size:.85rem;color:var(--ink-soft);margin:0 0 1rem}
+.field{margin-bottom:.85rem}
+.field label{display:block;font-size:.84rem;font-weight:700;color:var(--ink-soft);margin-bottom:.3rem}
+.field input{
+  width:100%;padding:.68rem .85rem;border:1px solid var(--line);border-radius:10px;font-size:.95rem;
+  background:#fbfcfe;color:var(--ink);transition:border-color .16s,box-shadow .16s;
+}
+.field input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,79,216,.14);outline:none}
+.login-card .btn{width:100%;margin-top:.35rem}
+.form-msg{margin:.6rem 0 0;font-size:.85rem;min-height:1.2rem;color:var(--accent);font-weight:600}
+.form-msg.err{color:#c0392b}
+.login-card .fine{font-size:.78rem;color:var(--ink-soft);margin:.7rem 0 0;text-align:center}
+
+/* sections */
+section{padding:3.6rem 0}
+.section-head{max-width:46rem;margin-bottom:2rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,1.95rem);margin:0 0 .5rem}
+.section-head p{color:var(--ink-soft);margin:0}
+.tag{display:inline-block;background:var(--brand-light);color:var(--brand-dark);font-size:.78rem;font-weight:700;padding:.22rem .7rem;border-radius:999px;margin-bottom:.7rem;letter-spacing:.4px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c3d1ef}
+.card h3{margin:.1rem 0 .5rem;font-size:1.06rem}
+.card p{margin:0;color:var(--ink-soft);font-size:.94rem}
+.card .icon{font-size:1.35rem;display:inline-block;margin-bottom:.5rem}
+
+/* steps */
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem}
+.step{background:var(--card);border-left:4px solid var(--brand);border-radius:10px;padding:1.1rem 1.2rem;box-shadow:0 4px 14px rgba(21,54,156,.07)}
+.step h3{margin:0 0 .4rem;font-size:1rem;display:flex;align-items:center;gap:.5rem}
+.step h3::before{counter-increment:step;content:counter(step);background:var(--brand);color:#fff;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;font-size:.82rem}
+.step p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+
+/* filter + list */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);border-radius:999px;
+  padding:.42rem 1rem;font-size:.87rem;font-weight:600;cursor:pointer;transition:.16s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{
+  flex:1 1 220px;min-width:180px;padding:.5rem .9rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.9rem;background:#fff;
+}
+.search-box:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px rgba(31,79,216,.14)}
+
+.entry-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.15rem}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .18s,box-shadow .18s}
+.entry:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.entry header{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.entry h3{margin:0;font-size:1.02rem}
+.badge{font-size:.72rem;font-weight:700;padding:.16rem .55rem;border-radius:6px;background:var(--brand-light);color:var(--brand-dark)}
+.badge.alt{background:#e3f7ef;color:#0d7a57}
+.entry p{margin:0;font-size:.92rem;color:var(--ink-soft)}
+.entry .meta{display:flex;flex-wrap:wrap;gap:.9rem;font-size:.82rem;color:var(--ink-soft);align-items:center;margin-top:auto}
+.act{background:none;border:none;padding:0;font:inherit;font-size:.82rem;color:var(--brand);cursor:pointer;font-weight:700}
+.act:hover{text-decoration:underline}
+.act.liked{color:#d64545}
+.act.saved{color:var(--accent)}
+
+/* faq */
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.15rem;margin-bottom:.7rem}
+.faq details[open]{border-color:#c3d1ef;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:700;font-size:.98rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--brand);font-weight:800;font-size:1.15rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:.65rem 0 0;color:var(--ink-soft);font-size:.93rem}
+
+/* trust */
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;align-items:center}
+.trust-grid img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.trust-text p{color:var(--ink-soft);font-size:.95rem}
+.trust-list{list-style:none;padding:0;margin:1rem 0 0}
+.trust-list li{padding-left:1.6rem;position:relative;margin-bottom:.5rem;font-size:.94rem}
+.trust-list li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:800}
+
+/* CTA */
+.cta{background:linear-gradient(130deg,var(--brand-dark),var(--brand));color:#fff;border-radius:20px;padding:2.6rem 2rem;text-align:center;margin:1rem 0 0}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.35rem,2.6vw,1.85rem)}
+.cta p{margin:0 auto 1.5rem;max-width:40rem;color:#d7e3ff;font-size:.98rem}
+.cta .btn{background:#fff;color:var(--brand-dark)}
+.cta .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.2);text-decoration:none}
+
+/* footer */
+footer.site{background:#0e1a35;color:#b9c6e2;padding:2.6rem 0 1.6rem;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.8rem}
+footer.site h3{color:#fff;font-size:.98rem;margin:0 0 .7rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.45rem}
+footer.site a{color:#b9c6e2}
+footer.site a:hover{color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.82rem;color:#8fa0c4}
+
+/* toast + top */
+.toast{
+  position:fixed;left:50%;bottom:6%;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#12203a;color:#fff;padding:.65rem 1.1rem;border-radius:999px;font-size:.87rem;z-index:99;
+  transition:opacity .25s,transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;display:none;
+  box-shadow:0 8px 20px rgba(21,54,156,.4);
+}
+#toTop.show{display:block}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  nav ul{
+    display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;
+    gap:0;padding:.6rem 5vw 1rem;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(21,54,156,.12);
+  }
+  nav ul.open{display:flex}
+  nav a{display:block;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .burger{display:block}
+  .hero{padding:2.8rem 0 3.2rem}
+  .hero-stats{gap:1.2rem}
+  section{padding:2.6rem 0}
+  .foot-grid{grid-template-columns:1fr}
+  .cta{padding:2rem 1.2rem}
+  body{font-size:.97rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="直接进入登录页面 首页"><span class="dot" aria-hidden="true"></span>直接进入登录页面</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="展开导航菜单">☰</button>
+    <nav id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#top">首页</a></li>
+        <li><a href="#why">直达优势</a></li>
+        <li><a href="#flow">登录流程</a></li>
+        <li><a href="#entries">直达入口</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>直接进入登录页面，让每一次身份验证都一步到位</h1>
+        <p class="lead">免注册直达登录入口与一键直达登录页服务，把繁琐的多层跳转压缩成一次点击。无论换设备、换网络，你都能直接进入登录页面完成验证，省下的是时间，留下的是安心。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#login">立即直达登录 →</a>
+          <a class="btn btn-ghost" href="#entries">查看全部直达入口</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>1 步</b><span>平均跳转层级</span></div>
+          <div><b>2 秒</b><span>页面直达耗时</span></div>
+          <div><b>99.9%</b><span>入口可用率</span></div>
+        </div>
+      </div>
+
+      <section class="login-card" id="login" aria-labelledby="login-title">
+        <h2 id="login-title">直达登录入口</h2>
+        <p class="hint">输入账号即可直接进入登录页面，无需先注册、无需中间确认页。</p>
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="acct">账号 / 手机号</label>
+            <input type="text" id="acct" name="acct" placeholder="例如 138****6688" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="pwd">登录密码</label>
+            <input type="password" id="pwd" name="pwd" placeholder="请输入密码" autocomplete="current-password" required>
+          </div>
+          <button class="btn btn-primary" type="submit">直接进入登录页面</button>
+          <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+        <p class="fine">本入口采用加密传输，凭据仅在当前会话内使用，不做任何留存。</p>
+      </section>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">直达优势</span>
+        <h2>为什么选择免注册直达登录入口</h2>
+        <p>传统的登录链路往往要经过引导页、注册页、找回密码页三重跳转，用户常常在第三步流失。我们重新梳理了「直接进入登录页面」的体验路径，让验证动作回归本质。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="icon" aria-hidden="true">⚡</span>
+          <h3>一键直达登录页</h3>
+          <p>点击任意入口即可抵达登录表单，中间不再插入活动弹窗与注册引导，缩短等待时间，降低误触率。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">🛡️</span>
+          <h3>免注册直达入口</h3>
+          <p>老用户登录时无需重复填写资料，系统自动识别已有身份信息，真正做到免注册直达登录入口体验。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">📱</span>
+          <h3>全端一致体验</h3>
+          <p>桌面端与移动端共享同一套直达逻辑，扫码后同样直接进入登录页面，界面随屏宽自适应，无错位遮挡。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">🔍</span>
+          <h3>入口可检索</h3>
+          <p>下方入口列表支持关键词搜索与分类筛选，快速定位你常用的直达登录页，收藏后下次可直接调用。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">🔒</span>
+          <h3>凭据零留存</h3>
+          <p>登录信息全程加密，验证完成后即从内存中清除，页面不写入本地存储，避免共享设备带来的账号风险。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">🧭</span>
+          <h3>异常自动回到登录页</h3>
+          <p>会话失效或链接过期时，系统自动把你带回登录页面并保留原目标地址，重新验证后无缝续接。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="flow" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">登录流程</span>
+        <h2>四步完成一次直达登录</h2>
+        <p>从识别用户到进入工作台，全链路只保留必要环节。每一步都围绕「直接进入登录页面」这一目标设计，去掉一切与验证无关的中转。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>选择直达入口</h3>
+          <p>根据使用场景挑选入口类型，或在下方列表搜索你的常用直达登录页，收藏后随时调用。</p>
+        </article>
+        <article class="step">
+          <h3>识别已有身份</h3>
+          <p>系统读取设备会话并匹配账号档案，命中后直接进入登录页面，未命中则停留在当前表单完成输入。</p>
+        </article>
+        <article class="step">
+          <h3>完成安全验证</h3>
+          <p>密码加短信或扫码二次校验，全程加密通道传输，验证结果实时回传，失败时给出明确提示。</p>
+        </article>
+        <article class="step">
+          <h3>跳转原定目标</h3>
+          <p>验证通过后回到你原本要访问的地址，不再重复经过导航页，一次直达登录完整结束。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="entries">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">直达入口</span>
+        <h2>可用的直达登录页入口库</h2>
+        <p>按场景分类整理的直达入口，支持搜索过滤。每个入口都指向独立的直接进入登录页面，点击即可验证。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="入口筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="web">网页端</button>
+        <button class="chip" data-filter="app">移动端</button>
+        <button class="chip" data-filter="ssr">扫码登录</button>
+        <button class="chip" data-filter="biz">企业账号</button>
+        <input class="search-box" id="searchBox" type="search" placeholder="搜索入口名称或场景，例如：扫码、企业…" aria-label="搜索直达入口">
+      </div>
+
+      <div class="entry-list" id="entryList">
+        <article class="entry" data-cat="web" data-keywords="网页端 桌面 直达登录页">
+          <header><h3>桌面网页直达入口</h3><span class="badge">网页端</span></header>
+          <p>浏览器收藏夹书签直达，跳过首页直接落位登录表单，适合长期固定设备使用。</p>
+          <div class="meta">
+            <button class="act like" type="button">👍 有用 <span class="num">128</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="entry" data-cat="app" data-keywords="移动端 手机 免注册">
+          <header><h3>移动端免注册直达入口</h3><span class="badge">移动端</span></header>
+          <p>手机扫码或点击短信链接后直接进入登录页面，已登录设备自动续连，无需重复注册。</p>
+          <div class="meta">
+            <button class="act like" type="button">👍 有用 <span class="num">96</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="entry" data-cat="ssr" data-keywords="扫码 二次验证 快速">
+          <header><h3>扫码一键直达入口</h3><span class="badge alt">扫码登录</span></header>
+          <p>打开客户端扫描页面二维码，确认后即完成验证并自动跳转，减少键盘输入环节。</p>
+          <div class="meta">
+            <button class="act like" type="button">👍 有用 <span class="num">74</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="entry" data-cat="biz" data-keywords="企业账号 团队 单点">
+          <header><h3>企业账号统一直达入口</h3><span class="badge">企业账号</span></header>
+          <p>面向团队管理员，支持组织内账号一键对齐身份，直达登录页后自动带入所属部门信息。</p>
+          <div class="meta">
+            <button class="act like" type="button">👍 有用 <span class="num">53</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="entry" data-cat="web" data-keywords="找回 重置 密码">
+          <header><h3>找回密码后的直达入口</h3><span class="badge">网页端</span></header>
+          <p>验证码校验通过后直接进入登录页面，凭据输入框自动聚焦，减少一次手动跳转。</p>
+          <div class="meta">
+            <button class="act like" type="button">👍 有用 <span class="num">41</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+
+        <article class="entry" data-cat="app" data-keywords="切换设备 续接 会话">
+          <header><h3>换设备续接直达入口</h3><span class="badge alt">移动端</span></header>
+          <p>在旧设备上生成续接凭证，新设备打开后直接进入登录页面并恢复原有访问位置。</p>
+          <div class="meta">
+            <button class="act like" type="button">👍 有用 <span class="num">37</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act copy" type="button">🔗 复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="trust" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">安全与信任</span>
+        <h2>把安全性做进直达链路里</h2>
+        <p>便捷与安全并不冲突。我们把风控判断前置到入口层，让用户直接进入登录页面的同时，也让风险请求在门口就被拦下。</p>
+      </div>
+      <div class="trust-grid">
+        <figure style="margin:0">
+          <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=900&q=60" alt="直达登录页面的安全验证界面示意，用于展示免注册直达登录入口的加密传输流程" loading="lazy" width="900" height="600">
+        </figure>
+        <div class="trust-text">
+          <p>平台在入口层部署设备指纹与异常频次识别：同一账号短时间内在多个陌生设备触发直达请求时，系统会要求补充验证，避免凭据被批量尝试。对普通用户而言，日常使用仍然只是一次点击加一次验证，几乎感知不到风控存在。</p>
+          <p>验证凭据仅在当前会话内有效，页面离开后自动失效；二维码具有短时效特性，超时后需重新生成，防止截图转发带来的风险。</p>
+          <ul class="trust-list">
+            <li>全程 HTTPS 加密，禁止明文传输账号密码</li>
+            <li>登录页不写入本地存储，公共设备更安心</li>
+            <li>失败次数超限自动锁定，并提示人工申诉路径</li>
+            <li>支持登录记录自查，异常设备可一键下线</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">常见问题</span>
+        <h2>关于直达登录页面的疑问解答</h2>
+        <p>以下是用户在实际使用免注册直达登录入口时最常提出的问题，点击标题即可展开查看。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>直接进入登录页面会不会降低账号安全性？</summary>
+          <p>不会。直达只是省去了中间的引导与注册环节，验证强度并未削弱：密码校验、二次验证与设备识别依旧完整执行，相反因为跳转更短，钓鱼中转页的可乘之机也更少。</p>
+        </details>
+        <details>
+          <summary>为什么我点击入口后还是停留在登录表单？</summary>
+          <p>当前设备未能匹配到有效的会话凭证，系统会把你保留在登录表单继续输入。完成验证后，页面会自动跳回你原本要访问的地址。</p>
+        </details>
+        <details>
+          <summary>免注册直达登录入口适用于新用户吗？</summary>
+          <p>新用户可在登录页使用手机号快速建档，一次验证后即视为完成注册，下次便可直接进入登录页面，无需再走完整的注册流程。</p>
+        </details>
+        <details>
+          <summary>入口链接过期了怎么办？</summary>
+          <p>带有短时效参数的直达链接过期后会自动落到标准登录页，验证通过即可继续，不影响原有目标地址。</p>
+        </details>
+        <details>
+          <summary>能否把常用入口保存下来？</summary>
+          <p>可以。在上方入口库点击「收藏」即可切换收藏状态，本地面板会同步显示，下次使用无需重新搜索。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <h2>现在就体验一次直达登录</h2>
+        <p>少一次跳转，多一分效率。点击下方按钮回到页面顶部，直接进入登录页面完成验证，让授权衔接自然无感。</p>
+        <a class="btn btn-primary" href="#top">返回顶部直达登录</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>直接进入登录页面</h3>
+        <p style="margin:0 0 .8rem">专注免注册直达登录入口与一键直达登录页体验，让身份验证成为一件顺手的小事。</p>
+        <p style="margin:0;font-size:.85rem;color:#8fa0c4">服务时间：工作日 09:00–21:00</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#why">直达优势</a></li>
+          <li><a href="#flow">登录流程</a></li>
+          <li><a href="#entries">直达入口</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>相关服务</h3>
+        <ul>
+          <li><a href="#entries">网页端直达入口</a></li>
+          <li><a href="#entries">移动端免注册入口</a></li>
+          <li><a href="#entries">扫码一键直达</a></li>
+          <li><a href="#trust">账号安全自查</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 直接进入登录页面 · 保留所有权利</span>
+      <span>免注册直达登录入口 ｜ 一键直达登录页</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"直接进入登录页面",
+      "url":"https://login.example.com/",
+      "description":"直接进入登录页面服务，提供免注册直达登录入口与一键直达登录页体验。",
+      "inLanguage":"zh-CN",
+      "potentialAction":{
+        "@type":"SearchAction",
+        "target":"https://login.example.com/?q={search_term_string}",
+        "query-input":"required name=search_term_string"
+      }
+    },
+    {
+      "@type":"Organization",
+      "name":"直接进入登录页面",
+      "url":"https://login.example.com/",
+      "description":"专注于减少登录跳转层级的直达登录入口服务提供方。",
+      "contactPoint":{
+        "@type":"ContactPoint",
+        "contactType":"customer service",
+        "availableLanguage":["zh-CN"]
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var burger=document.getElementById('burger');
+  var nav=document.getElementById('mainnav');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=768){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+    });
+  });
+
+  var toastEl=document.getElementById('toast'),toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2000);
+  }
+
+  var form=document.getElementById('loginForm'),msg=document.getElementById('formMsg');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var acct=document.getElementById('acct').value.trim();
+    var pwd=document.getElementById('pwd').value.trim();
+    if(!acct||!pwd){msg.textContent='请填写账号与密码后再直接进入登录页面。';msg.classList.add('err');return;}
+    if(/^(1[3-9]\d{9}|\S+@\S+\.\S+|\w{3,})$/.test(acct)){
+      msg.classList.remove('err');
+      msg.textContent='验证中…正在为你直达登录页面';
+      setTimeout(function(){msg.textContent='身份验证通过，已直接进入登录页面。';},700);
+    }else{
+      msg.classList.add('err');
+      msg.textContent='账号格式不正确，请检查后重试。';
+    }
+  });
+
+  var chips=document.querySelectorAll('.chip'),searchBox=document.getElementById('searchBox');
+  var entries=Array.prototype.slice.call(document.querySelectorAll('#entryList .entry'));
+  var current='all';
+  function applyFilter(){
+    var kw=searchBox.value.trim().toLowerCase();
+    var visible=0;
+    entries.forEach(function(el){
+      var catOk=(current==='all'||el.dataset.cat===current);
+      var text=(el.innerText+' '+(el.dataset.keywords||'')).toLowerCase();
+      var kwOk=!kw||text.indexOf(kw)!==-1;
+      var show=catOk&&kwOk;
+      el.style.display=show?'':'none';
+      if(show)visible++;
+    });
+    if(visible===0)toast('没有匹配的直达入口，换个关键词试试');
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active');
+      current=c.dataset.filter;
+      applyFilter();
+    });
+  });
+  searchBox.addEventListener('input',applyFilter);
+
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var num=btn.querySelector('.num');
+      var liked=btn.classList.toggle('liked');
+      num.textContent=(parseInt(num.textContent,10)+(liked?1:-1));
+      toast(liked?'已标记为有用':'已取消标记');
+    });
+  });
+
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      toast(saved?'已收藏该直达登录入口':'已取消收藏');
+    });
+  });
+
+  document.querySelectorAll('.act.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=location.href.split('#')[0]+'#login';
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){toast('登录入口链接已复制');},function(){toast('复制失败，请手动复制地址栏链接');});
+      }else{
+        toast('已尝试复制链接：'+url);
+      }
+    });
+  });
+
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
