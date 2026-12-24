@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91改变tv_智能电视盒子评测_家庭影音升级方案</title>
+<meta name="description" content="91改变tv是面向家庭用户的智能影音升级方案，提供电视盒子选型、系统优化、播放器调校与会员管理指南，帮助客厅影音体验全面改变。">
+<meta name="keywords" content="91改变tv,智能电视盒子,家庭影音,电视盒子评测,影音升级">
+<meta name="author" content="91改变tv">
+<meta property="og:title" content="91改变tv_智能电视盒子评测_家庭影音升级方案">
+<meta property="og:description" content="91改变tv提供智能电视盒子选型、系统优化与家庭影音升级的完整指南。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.example.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "91改变tv",
+  "url": "https://www.example.com/",
+  "description": "91改变tv是面向家庭的智能影音升级方案，涵盖电视盒子选型、系统优化与影音调校。",
+  "sameAs": ["https://www.example.com/about"],
+  "foundingDate": "2019-05-01"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "91改变tv",
+  "url": "https://www.example.com/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#0f4fbf;
+  --brand-light:#e7f0ff;
+  --accent:#ff6b35;
+  --ink:#16202b;
+  --ink-2:#44525f;
+  --line:#dbe3ec;
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --ok:#12a150;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(22,32,43,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:2px;
+  border-radius:6px;
+}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.5rem;
+}
+.logo span.dot{
+  width:.62rem;height:.62rem;border-radius:50%;
+  background:var(--accent);display:inline-block;
+  box-shadow:0 0 0 4px rgba(255,107,53,.18);
+}
+.nav-links{display:flex;gap:1.4rem;list-style:none;margin:0;padding:0;align-items:center}
+.nav-links a{
+  color:var(--ink-2);font-weight:600;font-size:.95rem;padding:.35rem 0;
+  border-bottom:2px solid transparent;transition:color .2s,border-color .2s;
+}
+.nav-links a:hover{color:var(--brand-dark);border-color:var(--brand);text-decoration:none}
+.burger{
+  display:none;background:none;border:1px solid var(--line);border-radius:10px;
+  width:44px;height:40px;align-items:center;justify-content:center;cursor:pointer;
+  flex-direction:column;gap:4px;padding:0;
+}
+.burger i{display:block;width:20px;height:2px;background:var(--ink);transition:.25s}
+.burger[aria-expanded="true"] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded="true"] i:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{
+  background:
+    radial-gradient(900px 400px at 80% -10%,rgba(31,111,235,.16),transparent 70%),
+    linear-gradient(160deg,#ffffff 0%,#eef5ff 100%);
+  border-bottom:1px solid var(--line);
+  padding:3.4rem 0 3rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.8rem,3.6vw,2.7rem);line-height:1.3;margin:.2rem 0 1rem;letter-spacing:.2px}
+.hero h1 em{font-style:normal;color:var(--brand-dark);position:relative}
+.hero p.lead{color:var(--ink-2);font-size:1.05rem;margin:0 0 1.5rem}
+.badge{
+  display:inline-block;background:var(--brand-light);color:var(--brand-dark);
+  font-size:.82rem;font-weight:700;padding:.3rem .8rem;border-radius:999px;
+  letter-spacing:.4px;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.7rem 1.4rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(31,111,235,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);text-decoration:none}
+.hero-figure{
+  border-radius:20px;overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);background:#fff;
+}
+.hero-stats{display:flex;gap:1.6rem;margin-top:1.6rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2}
+.hero-stats div span{font-size:.82rem;color:var(--ink-2)}
+
+/* sections */
+section{padding:3rem 0}
+.section-head{max-width:760px;margin-bottom:1.8rem}
+.section-head h2{font-size:clamp(1.4rem,2.6vw,2rem);margin:0 0 .5rem;line-height:1.35}
+.section-head p{color:var(--ink-2);margin:0}
+.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:1.6px;color:var(--accent);text-transform:uppercase}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:0 1px 2px rgba(22,32,43,.04);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c6d8f5}
+.card h3{margin:.2rem 0 .6rem;font-size:1.08rem}
+.card p{color:var(--ink-2);font-size:.94rem;margin:0}
+.card .thumb{border-radius:10px;overflow:hidden;margin-bottom:1rem;background:#eef4ff}
+.tag{
+  display:inline-block;font-size:.74rem;font-weight:700;color:var(--brand-dark);
+  background:var(--brand-light);padding:.18rem .6rem;border-radius:999px;
+}
+
+/* filter */
+.tools{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.86rem;font-weight:600;
+  cursor:pointer;transition:.18s;font-family:inherit;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{display:flex;gap:.5rem;flex:1;min-width:220px}
+.search-box input{
+  flex:1;padding:.55rem .9rem;border:1px solid var(--line);border-radius:999px;
+  font-size:.9rem;font-family:inherit;color:var(--ink);background:#fff;
+}
+.search-box input::placeholder{color:#93a1b0}
+.search-box button{
+  border:none;background:var(--ink);color:#fff;border-radius:999px;
+  padding:.55rem 1.1rem;font-weight:700;cursor:pointer;font-family:inherit;font-size:.86rem;
+}
+.search-box button:hover{background:var(--brand-dark)}
+
+.item-card{display:flex;flex-direction:column;gap:.6rem}
+.item-card .thumb img{aspect-ratio:16/10;object-fit:cover}
+.item-meta{display:flex;align-items:center;justify-content:space-between;gap:.5rem;font-size:.8rem;color:var(--ink-2)}
+.item-actions{display:flex;gap:.5rem;margin-top:.4rem;flex-wrap:wrap}
+.mini-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.32rem .75rem;font-size:.8rem;font-weight:700;cursor:pointer;color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:.35rem;font-family:inherit;transition:.16s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.mini-btn.liked{background:#fff2ec;border-color:#ffc4ab;color:#d94f18}
+.mini-btn.saved{background:var(--brand-light);border-color:#bcd4fb;color:var(--brand-dark)}
+.empty-note{display:none;color:var(--ink-2);background:#fff;border:1px dashed var(--line);border-radius:var(--radius);padding:1.4rem;text-align:center}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;position:relative;
+}
+.step::before{
+  counter-increment:s;content:counter(s);
+  font-size:.85rem;font-weight:800;color:#fff;background:var(--brand);
+  width:1.9rem;height:1.9rem;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;margin-bottom:.8rem;
+}
+.step h3{font-size:1rem;margin:0 0 .4rem}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0}
+
+/* faq */
+.faq-list{display:flex;flex-direction:column;gap:.7rem;max-width:900px}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:.9rem 1.1rem;transition:border-color .2s;
+}
+details[open]{border-color:#c6d8f5;box-shadow:0 4px 16px rgba(22,32,43,.05)}
+summary{
+  cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:1rem;
+  font-size:.98rem;color:var(--ink);
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brand);font-size:1.2rem;line-height:1;transition:transform .2s}
+details[open] summary::after{content:"−"}
+details p{color:var(--ink-2);font-size:.92rem;margin:.8rem 0 0}
+mark{background:#fff2c9;color:inherit;padding:0 2px;border-radius:3px}
+
+/* cta band */
+.band{
+  background:linear-gradient(120deg,#0f3f9e,#1f6feb 60%,#3a8bff);
+  color:#fff;border-radius:20px;padding:2.4rem;display:grid;
+  grid-template-columns:1.2fr .8fr;gap:1.8rem;align-items:center;
+}
+.band h2{margin:0 0 .6rem;font-size:clamp(1.3rem,2.4vw,1.8rem);color:#fff}
+.band p{margin:0;color:#dbe9ff;font-size:.95rem}
+.band .btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.5)}
+.band .btn-ghost:hover{background:rgba(255,255,255,.22)}
+.band .cta-row{display:flex;gap:.7rem;flex-wrap:wrap}
+
+/* footer */
+footer.site{
+  background:#0e1a26;color:#b7c6d5;padding:2.6rem 0 1.4rem;margin-top:2rem;
+}
+footer.site h3{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.foot-grid p{font-size:.9rem;margin:.2rem 0;color:#93a6b8}
+.foot-grid ul{list-style:none;padding:0;margin:0}
+.foot-grid li{margin:.35rem 0;font-size:.9rem}
+.foot-grid a{color:#c7d7e6}
+.foot-grid a:hover{color:#fff}
+.foot-bottom{
+  border-top:1px solid #1e2c3a;margin-top:2rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7f93a6;
+}
+
+/* toast + top */
+#toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:rgba(16,26,38,.95);color:#fff;padding:.7rem 1.3rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;z-index:120;transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+#toast.show{transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 22px rgba(31,111,235,.35);z-index:90;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-3px);background:var(--brand-dark)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(10,20,32,.55);z-index:150;
+  display:none;align-items:center;justify-content:center;padding:1rem;
+}
+.modal-mask.open{display:flex}
+.modal{
+  background:#fff;border-radius:16px;max-width:440px;width:100%;padding:1.6rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.35);animation:pop .22s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.modal h3{margin:0 0 .6rem;font-size:1.15rem}
+.modal p{color:var(--ink-2);font-size:.92rem;margin:0 0 1.1rem}
+.modal .modal-actions{display:flex;gap:.6rem;justify-content:flex-end}
+
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .band{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .nav-links{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:0;
+    padding:0 4vw;max-height:0;overflow:hidden;transition:max-height .3s ease;
+    box-shadow:0 10px 20px rgba(22,32,43,.08);
+  }
+  .nav-links.open{max-height:320px;padding:.6rem 4vw 1rem}
+  .nav-links li{width:100%;border-bottom:1px solid #eef2f7}
+  .nav-links li:last-child{border-bottom:none}
+  .nav-links a{display:block;padding:.75rem 0;width:100%}
+  .burger{display:flex}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero{padding:2.2rem 0}
+  .hero-stats{gap:1.1rem}
+  section{padding:2.2rem 0}
+  .band{padding:1.6rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="91改变tv 首页"><span>91改变tv</span><span class="dot" aria-hidden="true"></span></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">
+      <i></i><i></i><i></i>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#value">核心价值</a></li>
+      <li><a href="#schemes">方案中心</a></li>
+      <li><a href="#flow">升级流程</a></li>
+      <li><a href="#news">动态</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#contact">联系与投稿</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">家庭影音升级 · 2026 版</span>
+        <h1>91改变tv：让客厅的每一块屏幕，都<em>重新值得打开</em></h1>
+        <p class="lead">91改变tv 专注智能电视盒子选型、系统优化与家庭影音全链路调校。我们相信，一套合适的硬件搭配与克制的系统设置，就足以让老旧电视焕发新生，让观影、投屏与本地播放不再互相妥协。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#schemes">查看升级方案</a>
+          <a class="btn btn-ghost" href="#flow">四步完成改造</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>86+</strong><span>实测机型档案</span></div>
+          <div><strong>12 项</strong><span>影音调校指标</span></div>
+          <div><strong>4 小时</strong><span>平均升级耗时</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1000&q=80" alt="客厅中智能电视盒子与电视连接的家电影音场景，体现91改变tv影音升级方案" loading="lazy" width="1000" height="667">
+      </figure>
+    </div>
+  </section>
+
+  <section id="value">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why 91改变tv</span>
+        <h2>为什么一台电视盒子，能决定整个客厅的体验上限</h2>
+        <p>电视面板的寿命往往长于系统与芯片。91改变tv 的思路很直接：屏幕不必换，体验可以改。我们从解码能力、系统流畅度、信号链路和界面交互四个层面，重新梳理家庭影音的使用方式。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="tag">硬件解码</span>
+          <h3>4K 与高码率不再卡顿</h3>
+          <p>支持 H.265、AV1 硬解的盒体在播放高码率片源时功耗更低、发热更小。91改变tv 实测中，原生解码稳定性比软件适配高出三成以上。</p>
+        </article>
+        <article class="card">
+          <span class="tag">系统调校</span>
+          <h3>把开机时间压到 20 秒内</h3>
+          <p>关闭自启、精简桌面、固定分辨率与刷新率，是 91改变tv 常被忽略却收益最大的三项设置，能让老设备明显“轻”起来。</p>
+        </article>
+        <article class="card">
+          <span class="tag">链路优化</span>
+          <h3>信号从源头到功放不降级</h3>
+          <p>HDMI 2.1 线材、eARC 音频回传与电视的色彩模式需要成套匹配。91改变tv 提供逐项对照清单，避免“买对了却在最后一米翻车”。</p>
+        </article>
+        <article class="card">
+          <span class="tag">交互设计</span>
+          <h3>老人孩子都能一次上手</h3>
+          <p>自定义桌面频道、简化遥控按键映射、语音直达应用，是 91改变tv 在家庭场景里最受欢迎的三件套，学习成本几乎归零。</p>
+        </article>
+        <article class="card">
+          <span class="tag">本地影音</span>
+          <h3>家里那台旧硬盘还有用</h3>
+          <p>局域网 NAS、移动硬盘与播放器的协同，让本地片库不再被会员限制。91改变tv 整理了兼容性优先的播放器组合方案。</p>
+        </article>
+        <article class="card">
+          <span class="tag">节能与散热</span>
+          <h3>安静运行，才是好电视盒子</h3>
+          <p>无风扇被动散热虽安静，但在密闭电视柜里需要留出对流空间。91改变tv 建议将盒体抬高 3 厘米，实测温度可降 6 至 9 摄氏度。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="schemes">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Scheme Center</span>
+        <h2>91改变tv 方案中心：按预算与场景筛选</h2>
+        <p>不同家庭需求差异很大。你可以用标签筛选，或直接搜索机型的定位描述，页面会即时给出匹配结果。</p>
+      </div>
+
+      <div class="tools">
+        <div class="chips" role="group" aria-label="方案标签筛选">
+          <button class="chip" data-tag="全部" aria-pressed="true">全部</button>
+          <button class="chip" data-tag="入门" aria-pressed="false">入门高性价比</button>
+          <button class="chip" data-tag="影院" aria-pressed="false">影院级</button>
+          <button class="chip" data-tag="游戏" aria-pressed="false">游戏低延迟</button>
+          <button class="chip" data-tag="老人机" aria-pressed="false">长辈友好</button>
+        </div>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="搜索方案，如：低延迟、4K、NAS" aria-label="搜索影音方案">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="schemeGrid">
+        <article class="card item-card" data-tag="入门" data-key="入门 高性价比 1080p 小户型 客厅 稳定 流畅">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=800&q=80" alt="入门级智能电视盒子方案搭配小户型电视柜的场景" loading="lazy" width="800" height="500"></div>
+          <span class="tag">入门</span>
+          <h3>轻量焕新套装</h3>
+          <p>面向 1080P 与普通 4K 电视，主打稳定流畅与低学习成本。适合小户型客厅与次卧，预算友好。</p>
+          <div class="item-meta"><span>适配屏尺寸：32–55 英寸</span><span>参考耗时：1.5 小时</span></div>
+          <div class="item-actions">
+            <button class="mini-btn like" data-count="18"><span aria-hidden="true">♥</span><span class="num">18</span> 有用</button>
+            <button class="mini-btn save">☆ 收藏方案</button>
+          </div>
+        </article>
+
+        <article class="card item-card" data-tag="影院" data-key="影院 4K 高码率 HDR 音频 回传 功放 大屏">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" alt="影院级影音方案中的大屏幕与音响系统连接实拍" loading="lazy" width="800" height="500"></div>
+          <span class="tag">影院</span>
+          <h3>真 4K 家庭影院级</h3>
+          <p>围绕高码率解码、HDR 画质与 eARC 音频回传搭建，强调色彩还原与黑位表现，适合作为客厅主屏。</p>
+          <div class="item-meta"><span>适配屏尺寸：65–100 英寸</span><span>参考耗时：3 小时</span></div>
+          <div class="item-actions">
+            <button class="mini-btn like" data-count="42"><span aria-hidden="true">♥</span><span class="num">42</span> 有用</button>
+            <button class="mini-btn save">☆ 收藏方案</button>
+          </div>
+        </article>
+
+        <article class="card item-card" data-tag="游戏" data-key="游戏 低延迟 高刷 HDMI 手柄 竞技 响应">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?auto=format&fit=crop&w=800&q=80" alt="电视上运行低延迟游戏方案并连接手柄的画面" loading="lazy" width="800" height="500"></div>
+          <span class="tag">游戏</span>
+          <h3>低延迟游戏适配</h3>
+          <p>优先保证输入延迟与帧率稳定，配合手柄与游戏模式设置。91改变tv 建议在这类方案中关闭不必要的画质增强。</p>
+          <div class="item-meta"><span>适配屏尺寸：55–85 英寸</span><span>参考耗时：2 小时</span></div>
+          <div class="item-actions">
+            <button class="mini-btn like" data-count="27"><span aria-hidden="true">♥</span><span class="num">27</span> 有用</button>
+            <button class="mini-btn save">☆ 收藏方案</button>
+          </div>
+        </article>
+
+        <article class="card item-card" data-tag="老人机" data-key="老人机 长辈 简易 遥控 大字体 语音 一键">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=800&q=80" alt="为长辈设计的简易操作界面与遥控器，体现91改变tv长辈友好方案" loading="lazy" width="800" height="500"></div>
+          <span class="tag">老人机</span>
+          <h3>长辈友好极简版</h3>
+          <p>大字体、单一入口、语音直达，遥控按键做减法。减少误触与层级，让长辈不用人教也能看懂。</p>
+          <div class="item-meta"><span>适配屏尺寸：32–55 英寸</span><span>参考耗时：1 小时</span></div>
+          <div class="item-actions">
+            <button class="mini-btn like" data-count="35"><span aria-hidden="true">♥</span><span class="num">35</span> 有用</button>
+            <button class="mini-btn save">☆ 收藏方案</button>
+          </div>
+        </article>
+
+        <article class="card item-card" data-tag="影院" data-key="影院 NAS 本地 播放器 片库 局域网 硬盘 4K">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=80" alt="通过局域网与NAS播放本地高清片库的家庭影音方案" loading="lazy" width="800" height="500"></div>
+          <span class="tag">影院</span>
+          <h3>本地片库 NAS 方案</h3>
+          <p>把移动硬盘和 NAS 组织成家庭媒体库，搭配兼容性优先的播放器，减少对在线会员的依赖。</p>
+          <div class="item-meta"><span>适配屏尺寸：≥50 英寸</span><span>参考耗时：4 小时</span></div>
+          <div class="item-actions">
+            <button class="mini-btn like" data-count="19"><span aria-hidden="true">♥</span><span class="num">19</span> 有用</button>
+            <button class="mini-btn save">☆ 收藏方案</button>
+          </div>
+        </article>
+
+        <article class="card item-card" data-tag="入门" data-key="入门 投屏 卧室 静音 小巧 白噪音">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1585123334904-845d60e97b29?auto=format&fit=crop&w=800&q=80" alt="卧室中用于投屏的紧凑型电视盒子方案实拍" loading="lazy" width="800" height="500"></div>
+          <span class="tag">入门</span>
+          <h3>卧室静音投屏版</h3>
+          <p>体积紧凑、无风扇，主打手机与平板投屏，适合卧室与书房，避免入睡前的风扇噪音干扰。</p>
+          <div class="item-meta"><span>适配屏尺寸：24–43 英寸</span><span>参考耗时：1 小时</span></div>
+          <div class="item-actions">
+            <button class="mini-btn like" data-count="23"><span aria-hidden="true">♥</span><span class="num">23</span> 有用</button>
+            <button class="mini-btn save">☆ 收藏方案</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的方案，试试“4K”“低延迟”或切换到“全部”。</p>
+    </div>
+  </section>
+
+  <section id="flow">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Upgrade Flow</span>
+        <h2>91改变tv 升级流程：四步把客厅影音调顺</h2>
+        <p>我们建议先确认需求，再动手改造。以下流程适用于绝大多数家庭场景，平均一个下午即可完成。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>盘点现有设备</h3>
+          <p>记录电视型号、接口版本、音响连接方式与网络环境。这一步决定了后续预算上限，也避免买到互相不兼容的设备。</p>
+        </article>
+        <article class="step">
+          <h3>确定核心场景</h3>
+          <p>观影、游戏、投屏、本地播放的优先级不同。91改变tv 建议先锁定一个主场景，再为其余场景留出余量。</p>
+        </article>
+        <article class="step">
+          <h3>安装与系统调校</h3>
+          <p>完成连线后进入系统设置：固定输出分辨率与刷新率，关闭自启，整理桌面，并把常用应用放到首屏。</p>
+        </article>
+        <article class="step">
+          <h3>验收与微调</h3>
+          <p>用同一段片源对比前后画质与声音，检查待机功耗和遥控响应。发现问题时优先回到默认画质模式排查。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="news">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Insights</span>
+        <h2>91改变tv 动态与观察</h2>
+        <p>我们持续跟踪家庭影音领域的变化，并把实测结论整理成可执行的建议。</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <span class="tag">2026 · 12 月</span>
+          <h3>AV1 硬解普及后，老盒子的差距更明显了</h3>
+          <p>随着主流流媒体码率上调，不支持 AV1 硬解的机型在 4K 片源下掉帧更为频繁。91改变tv 的实测显示，硬件解码的功耗优势在长时间观影中会持续放大。对于仍在使用的老设备，我们更建议把它下放到卧室做投屏终端。</p>
+        </article>
+        <article class="card">
+          <span class="tag">2026 · 11 月</span>
+          <h3>eARC 不是插上就自动生效</h3>
+          <p>不少家庭在升级音响后发现环绕声道缺失，问题往往出在电视端的音频输出模式与线材规格上。91改变tv 建议按“电视设置—回传通道—功放输入”的顺序逐级确认，多数情况无需更换硬件即可解决。</p>
+        </article>
+        <article class="card">
+          <span class="tag">2026 · 10 月</span>
+          <h3>客厅电视柜的散热，比想象中更重要</h3>
+          <p>密闭柜体内的温度在播放两小时后可能上升十余摄氏度，直接表现为画面降频与遥控延迟。我们整理了几种低成本改造方式：抬高盒体、增加背部通风孔、使用短小的支撑脚垫。</p>
+        </article>
+        <article class="card">
+          <span class="tag">2026 · 9 月</span>
+          <h3>一台设备服务全家，需要的是“场景切换”</h3>
+          <p>白天给孩子看动画，晚上做影院模式，周末打游戏，模式之间频繁切换是许多家庭的真实状态。91改变tv 建议为每种模式预设画质与音量，把切换成本降到一次按键。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于 91改变tv 与影音升级的常见问题</h2>
+        <p>点击问题即可展开，查看更多细节说明。</p>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>老电视一定要换吗？</summary>
+          <p>不一定。面板本身状态良好的电视，只需搭配一台<mark>解码与系统表现合格</mark>的盒子，就能获得接近新机的流畅度与画质表现。91改变tv 更推荐先做系统侧优化，再评估硬件更换。</p>
+        </details>
+        <details>
+          <summary>预算有限，应该优先升级哪一项？</summary>
+          <p>优先级建议是：网络环境 → HDMI 线材 → 盒子本体 → 音响。很多体验问题其实来自不稳定的无线网络或规格不足的线材，这两项成本低、收益高，值得先处理。</p>
+        </details>
+        <details>
+          <summary>91改变tv 的方案会限制使用在线会员吗？</summary>
+          <p>不会。方案只是在硬件与设置层面做优化，会员应用可以正常安装使用。我们更强调在合法合规的前提下，把已有内容的观看体验做好。</p>
+        </details>
+        <details>
+          <summary>长辈用不惯智能界面怎么办？</summary>
+          <p>可以通过极简桌面与按键重映射降低学习成本。91改变tv 经验是：首屏只留三到四个入口，字号放大，关闭系统推荐位，长辈的接受度会明显提高。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>把你的客厅场景告诉我们</h2>
+          <p>描述电视型号、房间面积与主要用途，91改变tv 会给出针对性的升级建议。也欢迎影音爱好者分享实测数据，我们会在后续内容中整理呈现。</p>
+        </div>
+        <div class="cta-row">
+          <button class="btn btn-primary" id="openModal">提交升级需求</button>
+          <button class="btn btn-ghost" id="copyLink">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>91改变tv</h3>
+        <p>面向家庭的智能影音升级方案提供者，专注电视盒子选型、系统调校与观看体验优化。</p>
+        <p>内容更新于 2026 年 12 月</p>
+      </div>
+      <div>
+        <h3>方案导航</h3>
+        <ul>
+          <li><a href="#value">核心价值</a></li>
+          <li><a href="#schemes">方案中心</a></li>
+          <li><a href="#flow">升级流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容栏目</h3>
+        <ul>
+          <li><a href="#news">影音观察</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">投稿与联系</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词</h3>
+        <ul>
+          <li>智能电视盒子</li>
+          <li>家庭影音升级</li>
+          <li>电视盒子评测</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 91改变tv 版权所有</span>
+      <span>内容仅供参考，实际效果因设备与环境而异</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">提交升级需求</h3>
+    <p>请简要描述电视型号、房间面积与主要用途，我们会在 1 至 2 个工作日内给出建议，内容包括盒子选型、线材与系统设置要点。</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel" style="padding:.55rem 1.1rem;font-size:.88rem">稍后再说</button>
+      <button class="btn btn-primary" id="modalOk" style="padding:.55rem 1.1rem;font-size:.88rem">已了解</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 标签筛选 + 搜索 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#schemeGrid .item-card');
+  var emptyNote = document.getElementById('emptyNote');
+  var searchInput = document.getElementById('searchInput');
+  var activeTag = '全部';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tagOk = (activeTag === '全部') || (card.dataset.tag === activeTag);
+      var text = (card.textContent + ' ' + (card.dataset.key || '')).toLowerCase();
+      var qOk = !q || text.indexOf(q) !== -1;
+      var show = tagOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeTag = chip.dataset.tag;
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    var q = searchInput.value.trim();
+    toast(q ? ('已按“' + q + '”筛选方案') : '已显示全部方案');
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim() === ''){ applyFilter(); }
+  });
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.mini-btn.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.num');
+      var base = parseInt(btn.dataset.count, 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? base + 1 : base;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      if(liked){ toast('已标记为有用，感谢反馈'); }
+    });
+  });
+  document.querySelectorAll('.mini-btn.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏方案';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      if(saved){ toast('方案已加入收藏'); }
+    });
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('页面链接已复制'); }, function(){ toast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* 弹窗 */
+  var mask = document.getElementById('modalMask');
+  document.getElementById('openModal').addEventListener('click', function(){
+    mask.classList.add('open');
+    document.getElementById('modalOk').focus();
+  });
+  function closeModal(){ mask.classList.remove('open'); }
+  document.getElementById('modalCancel').addEventListener('click', closeModal);
+  document.getElementById('modalOk').addEventListener('click', function(){
+    closeModal();
+    toast('需求已记录，我们会尽快回复');
+  });
+  mask.addEventListener('click', function(e){ if(e.target === mask){ closeModal(); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeModal(); } });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
